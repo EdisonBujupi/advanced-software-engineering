@@ -1,4 +1,5 @@
-from portal import Portal
+from booking_portal import BookingPortal
+from admin_portal import AdminPortal
 from card import Card
 from student_only import StudentOnly
 from student import Student
@@ -10,11 +11,13 @@ def check(ok, message):
         raise AssertionError(message)
 
 
-def student_screen(access: Portal):
+def student_screen(access: BookingPortal):
     return access.reserve(Student("Student1", "STUDENT"))
 
 
-def admin_screen(access: Portal):
+def admin_screen(access: AdminPortal):
+    if not isinstance(access, AdminPortal):
+        raise TypeError("Ky objekt nuk zbaton AdminPortal")
     return access.count()
 
 
@@ -40,8 +43,8 @@ def main():
     check(student_screen(student_only) == "TEST", "Ekrani")
     try:
         admin_screen(student_only)
-    except NotImplementedError:
-        print("StudentOnly nuk mbështet count()")
+    except TypeError:
+        print("StudentOnly nuk zbaton AdminPortal; ekrani administrativ nuk mund ta përdorë")
     else:
         raise AssertionError("Pritej refuzim")
 

@@ -1,4 +1,5 @@
-from portal import Portal
+from booking_portal import BookingPortal
+from admin_portal import AdminPortal
 from course import Course
 from memory_store import MemoryStore
 from payment_port import PaymentPort
@@ -8,7 +9,7 @@ from seats import Seats
 from sms import Sms
 
 
-class ReservationService(Portal):
+class ReservationService(BookingPortal, AdminPortal):
     def __init__(self, payment: PaymentPort):
         self.payment = payment
         self.course = Course()

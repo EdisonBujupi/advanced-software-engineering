@@ -1,11 +1,7 @@
 from abc import ABC, abstractmethod
 
 
-class Portal(ABC):
-    @abstractmethod
-    def reserve(self, student):
-        ...
-
+class AdminPortal(ABC):
     @abstractmethod
     def add_seats(self, number):
         ...
