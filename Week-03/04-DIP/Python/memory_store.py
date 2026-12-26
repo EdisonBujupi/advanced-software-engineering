@@ -1,4 +1,7 @@
-class MemoryStore:
+from Generalstorage import GeneralStorage
+
+
+class MemoryStore(GeneralStorage):
     def __init__(self):
         self.rows = []
 

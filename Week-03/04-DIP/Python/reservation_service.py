@@ -1,7 +1,9 @@
 from booking import Booking
 from administration import Administration
 from course import Course
+from Generalstorage import GeneralStorage
 from memory_store import MemoryStore
+from notifier import Notifier
 from payment_port import PaymentPort
 from pricing import Pricing
 from reservation import Reservation
@@ -10,7 +12,7 @@ from sms import Sms
 
 
 class ReservationService(Booking, Administration):
-    def __init__(self, payment: PaymentPort, store=None, notifier=None):
+    def __init__(self, payment: PaymentPort, store: GeneralStorage = None, notifier: Notifier = None):
         self.payment = payment
         self.course = Course()
         self.pricing = Pricing()
